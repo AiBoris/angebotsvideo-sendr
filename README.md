@@ -1,4 +1,4 @@
-# Angebotsvideo für Sendr
+# Angebotsvideo via Sendr DE
 
 Ein Skill für KI-Agenten, der aus einem Angebot drei Elemente für ein [Sendr](https://sendr.cello.so/s0xjHXOogu0)-Template baut:
 
@@ -22,7 +22,7 @@ Der Block ergänzt das Angebots-PDF, statt es zu kopieren. Optional personalisie
 
 ## Installation
 
-Claude (claude.ai): Ordner `angebotsvideo-sendr` als ZIP packen und unter Einstellungen > Fähigkeiten > Skills hochladen.
+Claude (claude.ai): Ordner `angebotsvideo-via-sendr-de` als ZIP packen und unter Einstellungen > Fähigkeiten > Skills hochladen.
 
 Claude Code, Codex, Cursor, Gemini CLI, Windsurf:
 
