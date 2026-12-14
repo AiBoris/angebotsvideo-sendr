@@ -1,9 +1,9 @@
 ---
-name: angebotsvideo-via-sendr-de
+name: angebotsvideo-seite
 description: Baut aus einem Angebot einen HTML-Block, der das Angebot visuell aufbereitet, für eine Sendr-Seite mit Webcam-Video aus der Sendr Chrome Extension.
 ---
 
-# Angebotsvideo via Sendr DE
+# Angebotsvideo-Seite
 
 Dieser Skill macht aus einem Angebot (PDF, Text oder Stichworte) drei Elemente für ein Sendr-Template:
 
