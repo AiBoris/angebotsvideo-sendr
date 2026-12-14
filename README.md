@@ -22,7 +22,7 @@ Der Block ergänzt das Angebots-PDF, statt es zu kopieren. Optional personalisie
 
 ## Was du erwarten kannst
 
-Du bekommst Überschrift, Subtitel und einen fertigen HTML-Block für deine Sendr-Seite. Dein Angebot steht damit nicht nur im PDF, sondern ist mit Video, Ablauf, Nutzen und Preisen übersichtlich auf einer Seite. Die Entscheidung bleibt beim Empfänger, er hat aber alle Infos an einem Ort und hört deine Erklärung dazu.
+Du bekommst dein Angebot als Webseite als einen fertigen HTML-Block für deine Sendr-Seite. Dein Angebot steht damit nicht nur im PDF, sondern ist in einem Video mit Ablauf, Nutzen und Preisen übersichtlich zusammengefasst auf einer Seite. 
 
 | | Schnelle Variante | Beste Variante |
 | --- | --- | --- |
