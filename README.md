@@ -14,7 +14,7 @@ Läuft mit Claude (claude.ai, Claude Code), Codex, Cursor, Gemini CLI, Windsurf 
 
 1. Logo (optional, als URL oder hochgeladene Datei)
 2. Schlanker Einstieg mit Kennzahlen, danach Ablauf, Nutzen, Leistungen, Varianten mit Preis-Umschalter und häufige Fragen, jeder Punkt in 2 bis 4 Sätzen erklärt, wie in einem Infogespräch
-3. PDF zum Download mit Vorschau: per Link, Upload in Google Drive oder als Platzhalter
+3. PDF zum Download mit Vorschau: per öffentlichem Link (z. B. Dropbox, OneDrive, iCloud, eigene Webseite oder Google Drive) oder als Platzhalter
 4. Call-to-Action: Anruf, E-Mail, Termin oder Link
 5. Kontaktzeile, Impressum und Datenschutz des Absenders
 
@@ -50,10 +50,9 @@ npx skills add AiBoris/angebotsvideo-sendr --global --copy --all
 
 ## Voraussetzungen
 
-1. Optional: Google-Drive-Verbindung im Agenten (für PDF, Logo und Profil-Datei)
-2. Ein Konto bei [Sendr](https://sendr.cello.so/s0xjHXOogu0)
+1. Ein Konto bei [Sendr](https://sendr.cello.so/s0xjHXOogu0)
 
-Beim ersten Einsatz legt der Skill die Datei `angebotsvideo-profil.md` im Drive-Ordner «Angebotsvideo» an (Name, Firma, Logo, Farben, Kontakt, Impressum, Datenschutz). Danach fragt er nur noch die Angaben zum jeweiligen Angebot ab.
+Google Drive brauchst du nicht. Beim ersten Einsatz legt der Skill die Datei `angebotsvideo-profil.md` an: mit Google Drive im Ordner «Angebotsvideo», in Claude Code im Arbeitsordner, in einem claude.ai-Projekt als Projektdatei. Ohne das gibt er dir den Profiltext zum Kopieren aus, den du beim nächsten Mal einfügst (Name, Firma, Logo, Farben, Kontakt, Impressum, Datenschutz). Danach fragt er nur noch die Angaben zum jeweiligen Angebot ab.
 
 Mit Video aus deinem eigenen Tool (YouTube, Vimeo, Loom, Drive) statt der Sendr Extension: [angebotsvideo](https://github.com/AiBoris/angebotsvideo).
 
