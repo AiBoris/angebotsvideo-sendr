@@ -20,6 +20,17 @@ Läuft mit Claude (claude.ai, Claude Code), Codex, Cursor, Gemini CLI, Windsurf 
 
 Der Block ergänzt das Angebots-PDF, statt es zu kopieren. Optional personalisiert der Skill ihn mit der Webseite des Empfängers, einer Zusammenfassung des Angebotsmeetings oder dem Link zum Meeting-Protokoll (z. B. tl;dv). Der Code ist auf Sendr abgestimmt: nur ASCII, passt seine Höhe selbst an, unter 60 KB.
 
+## Was du erwarten kannst
+
+Du bekommst Überschrift, Subtitel und einen fertigen HTML-Block für deine Sendr-Seite. Dein Angebot steht damit nicht nur im PDF, sondern ist mit Video, Ablauf, Nutzen und Preisen übersichtlich auf einer Seite. Die Entscheidung bleibt beim Empfänger, er hat aber alle Infos an einem Ort und hört deine Erklärung dazu.
+
+| | Schnelle Variante | Beste Variante |
+| --- | --- | --- |
+| Video | spontan per Webcam in der Sendr Extension | mit gutem Licht, Mikrofon und kurzem Stichwortzettel |
+| Angebot | Text oder Stichworte | fertiges PDF als Link |
+| Personalisierung | ohne | Webseite des Empfängers und Zusammenfassung des Angebotsmeetings |
+| Auftritt | Standardfarben | Logo und Markenfarben im Profil |
+
 ## Installation
 
 Claude (claude.ai): Ordner `angebotsvideo-via-sendr-de` als ZIP packen und unter Einstellungen > Fähigkeiten > Skills hochladen.
