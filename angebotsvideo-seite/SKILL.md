@@ -5,7 +5,7 @@ description: Baut aus einem Angebot einen HTML-Block, der das Angebot visuell au
 
 # Angebotsvideo-Seite
 
-Version 1.3 vom 15.12.2026
+Version 1.4 vom 15.12.2026
 
 Dieser Skill macht aus einem Angebot (PDF, Text oder Stichworte) drei Elemente für ein Sendr-Template:
 
@@ -15,7 +15,9 @@ Dieser Skill macht aus einem Angebot (PDF, Text oder Stichworte) drei Elemente f
 
 Überschrift und Subtitel kommen NIE in den HTML-Code. Der Nutzer setzt sie selbst in die Video-Sektion von Sendr.
 
-Grundprinzip: Der Block wirkt wie ein nochmaliges Infogespräch. Er ergänzt das Angebots-PDF, statt es zu kopieren: visuell geführt (Zahlen, Icons, Schritte, Umschalter, Aufklappen). Oben ein kurzer, aufgeräumter Hero; darunter jeder Punkt mit 2 bis 4 erklärenden Sätzen: was genau passiert, warum, und was das für den Empfänger bedeutet. Keine Marketingfloskeln, keine nackten Stichpunkte. Es gibt nur ein Layout, keine Rückfragen zum Design.
+Grundprinzip: Der Block wirkt wie ein nochmaliges Infogespräch. Er ergänzt das Angebots-PDF, statt es zu kopieren: visuell geführt (grosse Zahlen, Schritte, Zeitplan, Umschalter, Aufklappen). Oben ein starker, aufgeräumter Hero; darunter jeder Punkt mit 2 bis 4 erklärenden Sätzen: was genau passiert, warum, und was das für den Empfänger bedeutet. Keine Marketingfloskeln, keine nackten Stichpunkte.
+
+Design: Die Seite soll wie von einer guten Designagentur aussehen, nicht wie eine KI-Vorlage. Es gibt ein Layout (Vorlage in Abschnitt 6). Farben, Schriften und Ecken übernimmt es von der Webseite des Empfängers, wenn eine vorliegt, sonst aus dem Profil, sonst das Standard-Theme. Keine Rückfragen zum Design.
 
 Schreibe auf Deutsch, auf Augenhöhe. Antworten an den Nutzer kurz, Listen immer nummeriert. Schreibweise und Währung leitest du aus dem Angebot und dem Land von Anbieter und Kunde ab: Schweiz (Anbieter und Kunde in der Schweiz) = Schweizer Schreibweise (ss statt ß), Deutschland oder Österreich = ß. Preise, Währung und Schreibweise der Beträge immer genau wie im Angebot (CHF nur, wenn das Angebot in CHF ist, EUR, wenn es in EUR ist): keine Währung ergänzen, ändern oder umrechnen. Ist die Währung unklar, nachfragen.
 
@@ -61,11 +63,13 @@ Ablauf:
 - Name: 
 - Firma: 
 - Logo: (öffentliche URL, z. B. eigene Webseite, Dropbox oder Drive)
-- Akzentfarbe: #1D4ED8
-- Hervorhebung (hell): #93C5FD
-- Dunkel 1 / Dunkel 2 (Verlauf): #0F172A / #1E3A8A
-- Hellton (Icon-Hintergrund): #EEF4FF
-- Schrift (Google Font): Inter
+- Dunkel (Hero, Preiskarte): #12352A
+- Akzentfarbe (Zahlen, Abschluss-Box): #D9481F
+- Hervorhebung (auf dunklem Grund): #FF7A4D
+- Hellton (Karten-Hintergrund): #F4EFE5
+- Überschriften-Schrift (Google Font): Bricolage Grotesque
+- Text-Schrift (Google Font): Manrope
+- Ecken (Radius in px, 0 bis 32): 26
 - Telefon: 
 - E-Mail: 
 - Impressum-URL: 
@@ -83,7 +87,9 @@ Logo (optional): als URL angeben ODER als Datei (PNG, JPG, SVG) hochladen.
 1. URL: jeder öffentliche Link (z. B. eigene Webseite, Dropbox, OneDrive, iCloud), direkt verwenden. Bei Dropbox `?dl=0` durch `?raw=1` ersetzen.
 2. Hochgeladene Datei und Google Drive verbunden: im Ordner «Angebotsvideo» ablegen, Freigabe «Jeder mit dem Link», im Profil als `https://drive.google.com/thumbnail?id=DATEI-ID&sz=w400` eintragen.
 3. Hochgeladene Datei ohne Drive: als Data-URI (`data:image/png;base64,…`) einsetzen, wenn die Datei unter 15 KB ist (der Block muss unter 60 KB bleiben). Sonst um eine URL bitten.
-4. Kein Logo: Logo-Zeile im Block weglassen.
+4. Kein Logo: In der Kopfzeile des Hero steht der Firmenname mit einem Punkt in der Hervorhebungsfarbe.
+
+Das Logo erscheint links in der Kopfzeile des Hero auf dunklem Grund. Ist das Logo dunkel, die helle Variante verwenden, falls vorhanden; sonst den Firmennamen statt des Logos.
 
 Bei der Abfrage nennen: «Logo als URL oder Datei hochladen (optional)».
 
@@ -105,164 +111,224 @@ Erfinde nichts. Jeder Satz im Block muss sich auf eine Stelle im Angebot, auf di
 
 Nutze, was vorliegt. Alles ist optional, ohne Angaben wird nur mit dem Angebot gearbeitet.
 
-1. **Webseite des Empfängers** (Startseite, bei Bedarf eine Unterseite): Farben (Dunkelton, Akzent, Hervorhebung), Begriffe und Tonalität (Sie oder du, Fachwörter wie «Hotelier», «Systemanalyse»), ein Icon, das zum Kunden passt. Den Claim höchstens als Anklang verwenden, nie als Slogan in der Headline.
+1. **Webseite des Empfängers** (Startseite, bei Bedarf eine Unterseite): Die Seite soll aussehen, als käme sie aus seinem eigenen Markenauftritt. Übernimm daraus: Farben (Dunkelton, Akzent, Hervorhebung, heller Flächenton), Schriften (Überschrift und Text; ist es keine Google-Font, die ähnlichste Google-Font nehmen), Ecken (eckige Webseite 0 bis 8 px, weiche 16 bis 32 px). Dazu Begriffe und Tonalität (Sie oder du, Fachwörter wie «Hotelier», «Systemanalyse») und Icons, die zum Kunden passen. Den Claim höchstens als Anklang verwenden, nie als Slogan in der Headline.
 2. **Zusammenfassung des Angebotsmeetings** (Text vom Nutzer): Anliegen, Prioritäten und Begriffe des Empfängers. Daraus Reihenfolge und Gewichtung der Nutzen, Fragen und Beispiele ableiten, in den Worten des Empfängers.
 3. **Link zum Meeting-Protokoll** (z. B. tl;dv): lesen, wenn ein passender Connector oder Zugriff da ist. Sonst den Nutzer bitten, die Zusammenfassung oder das Transkript einzufügen. Gleich verwenden wie die Zusammenfassung.
 4. Aus dem Meeting nur übernehmen, was der Empfänger selbst gesagt oder bestätigt hat. Keine Zitate von Dritten, keine internen Notizen, nichts Vertrauliches (z. B. Budgets anderer Anbieter). Preise und Leistungen immer nur aus dem Angebot.
-5. Ohne Webseite: Farben und Schrift aus dem Profil, Anrede wie im Angebot.
+5. Ohne Webseite: Farben, Schriften und Ecken aus dem Profil, sonst das Standard-Theme (Werte der Profil-Vorlage). Anrede wie im Angebot.
 
-Farben: Akzent (Text, Rahmen, Preise) muss auf Weiss gut lesbar sein. Die Hervorhebung erscheint auf dunklem Grund und als Badge mit dunkler Schrift.
+Farben: Dunkel trägt weisse Schrift (Hero, Preiskarte, Buttons). Akzent erscheint als grosse Zahlen auf Weiss und als Fläche der Abschluss-Box mit weisser Schrift, muss also kräftig genug sein. Die Hervorhebung erscheint auf dunklem Grund (Teil der Headline, Punkt im Logo) und als Badge mit dunkler Schrift. Der Hellton ist der Hintergrund der Karten und muss sehr hell sein.
 
 ## 3. Texte schreiben
 
 1. **Überschrift:** persönlicher Gruss mit Namen, in der Anrede des Angebots, z. B. «Guten Tag Herr Kaiser, hier ist Ihr Angebot» oder «Hallo Anna, hier ist dein Angebot».
 2. **Subtitel:** EINE kurze Aussage mit Nutzen, höchstens 10 Wörter.
-3. **Hero im Block:** kurz und aufgeräumt. Kicker höchstens ca. 7 Wörter. Headline = das konkrete Ergebnis in einem Satz (max. ca. 12 Wörter), mit Zahlen oder Namen aus dem Angebot. Kein Slogan, kein Vergleich («so frisch wie …»), kein Wortspiel. Intro höchstens 1 bis 2 kurze Sätze (zusammen max. ca. 25 Wörter).
+3. **Hero im Block:** Kopfzeile mit Logo oder Firmenname des Absenders links und «Angebot für <Firma> · <Monat Jahr>» rechts. Headline = das konkrete Ergebnis in einem Satz (max. ca. 14 Wörter), mit Zahlen oder Namen aus dem Angebot. Den Kern der Headline (2 bis 4 Wörter) mit `<em>` hervorheben. Kein Slogan, kein Vergleich, kein Wortspiel. Intro höchstens 1 bis 2 kurze Sätze (zusammen max. ca. 25 Wörter). Notiz: 1 bis 2 persönliche Sätze des Absenders (z. B. Dank für das Gespräch, worum es auf der Seite geht) mit Name und Firma darunter. 3 bis 4 Zahlen aus dem Angebot.
 4. **Infogespräch-Stil, Mindestumfang (gilt NICHT für den Hero):** Jeder Schritt, Nutzen, jede Leistung und jede Antwort in den Fragen hat 2 bis 4 Sätze. Satz 1 sagt, was passiert. Die weiteren Sätze geben Kontext und Begründung aus dem Angebot: Details (Dauer, Umfang, Ort, Zeiten), warum es so gemacht wird, was der Empfänger konkret davon hat. Halbsätze oder reine Fakten-Antworten («Per App.», «12 Monate.») reichen nicht. Kurze Sätze, ein Gedanke pro Satz.
 5. **Alles aus dem Angebot nutzen:** Ausgangslage, Begründungen, Konditionen (Zahlung, Laufzeit, Kündigung, Verschiebung, Gewährleistung) und Details der Leistungen gehören in den Block, verteilt auf Schritte, Nutzen, Leistungen und Fragen. Gibt das Angebot für einen Punkt nur wenig her, lieber den Punkt weglassen als Inhalte erfinden.
 6. Keine Befehle an den Empfänger (kein «Schauen Sie …»). Stattdessen Aussagen oder Fragen. Ausnahme: Button-Labels.
 7. Keine negativen Unterstellungen über den Empfänger. Ausgangslage so beschreiben, wie sie im Angebot oder Gespräch steht.
-8. Überschriften der Abschnitte als Fragen oder kurze Aussagen («Welche Variante passt?», «So läuft es ab»), keine nackten Labels wie «Vorteile». In der Anrede des Angebots: «Was Sie davon haben» oder «Was du davon hast».
+8. **Abschnitts-Überschriften** gross, in normaler Gross- und Kleinschreibung, als Frage oder kurze Aussage («So läuft es ab», «Welche Variante passt zu Ihnen?», «Was Sie davon haben» bzw. «Was du davon hast»). Geht das Angebot an ein Unternehmen, die Mehrzahl verwenden («Was ihr davon habt», «Eure Investition»). Nie ein kleines Label über einer Überschrift.
 
 ## 4. Aufbau des Blocks
 
 Abschnitte in dieser Reihenfolge, leere weglassen:
 
-1. **Logo** (optional, klein und zentriert über dem Hero).
-2. **Hero** (dunkler Verlauf): Kicker «<Angebot> für <Firma>», Headline, Intro mit höchstens 1 bis 2 kurzen Sätzen (zusammen max. ca. 25 Wörter), 3 bis 4 Zahlen aus dem Angebot. Der Hero darf nicht überladen wirken: keine Ausgangslage im Detail, keine Begründungen. Die Ausführlichkeit gehört in die Abschnitte darunter.
-3. **So läuft es** (3 Schritte mit Icon und je 2 bis 3 Sätzen, mit Zeitpunkt und Begründung).
-4. **Was Sie davon haben** (3 bis 4 Nutzen mit Icon und je 2 bis 3 Sätzen Erklärung). Hier darf die Ausgangslage aus dem Angebot vorkommen. Gibt es zwei Seiten mit Nutzen (z. B. Empfänger und dessen Kunden), zwei Spalten mit Kopfzeile.
-5. **Was Sie bekommen** (Leistungen als Aufklapp-Liste, nummeriert, im aufgeklappten Teil 2 bis 4 Sätze: Umfang, Ablauf, warum).
-   Bei Varianten: Punkte in «Das ist drin» konkret und ausgeschrieben («Lohnabrechnung bis 10 Personen, jede weitere 25 € pro Monat»), nicht nur Stichworte.
-6. **Was andere sagen** (nur wenn Vertrauenselemente vorliegen, sonst weglassen): oben die Gesamtbewertung mit Sternen, Zahl, Anzahl und Quelle, verlinkt auf die Quelle. Darunter 2 bis 3 Kundenstimmen als Karten: Zitat wörtlich, darunter Name, Funktion und Firma. Passt eine Stimme zur Branche oder zum Anliegen des Empfängers, kommt sie zuerst. Referenzen, Zertifikate oder Auszeichnungen als eine kurze Zeile darunter. Nichts erfinden, nichts umformulieren, keine Stimmen ohne Namen.
+1. **Hero** (dunkle Fläche): Kopfzeile (Logo oder Name, rechts Angebot und Datum), links Headline mit Hervorhebung und Intro, rechts die leicht gedrehte Notiz des Absenders, unten eine Leiste mit 3 bis 4 grossen Zahlen. Keine Ausgangslage im Detail, keine Begründungen: die Ausführlichkeit gehört in die Abschnitte darunter.
+2. **So läuft es ab** (3 Schritte nebeneinander mit grosser Ziffer, Zeitpunkt als kleine Marke und je 2 bis 3 Sätzen).
+3. **Was Sie davon haben** (3 bis 4 Nutzen als Karten mit Icon und je 2 bis 3 Sätzen). Hier darf die Ausgangslage aus dem Angebot vorkommen. Gibt es zwei Seiten mit Nutzen (z. B. Empfänger und dessen Kunden), zwei Gruppen mit `avs-colhead` darüber.
+4. **Was Sie bekommen** (Leistungen als Aufklapp-Liste, nummeriert, im aufgeklappten Teil 2 bis 4 Sätze: Umfang, Ablauf, warum). Die erste Leistung ist aufgeklappt.
+5. **Zeitplan** (optional, nur wenn das Angebot einen Zeitraum über mehrere Wochen oder Monate mit mehreren Leistungen hat): Zeilen pro Leistung, Spalten pro Monat oder Woche, Balken für Laufendes, Punkte für Einzeltermine. Nur Termine, die im Angebot stehen.
+6. **Was andere sagen** (nur wenn Vertrauenselemente vorliegen, sonst weglassen): Gesamtbewertung gross mit Sternen, Anzahl und Quelle, verlinkt. Darunter 2 bis 3 Kundenstimmen als Karten: Zitat wörtlich, darunter Name, Funktion und Firma. Passt eine Stimme zur Branche oder zum Anliegen des Empfängers, kommt sie zuerst. Referenzen, Zertifikate oder Auszeichnungen als eine kurze Zeile darunter. Nichts erfinden, nichts umformulieren, keine Stimmen ohne Namen.
 7. **Investition / Welche Variante passt?**
-   - Eine Variante: Preiskarte, daneben eine Karte mit Ablauf oder Option.
-   - Mehrere Varianten: Umschalter (Tabs) mit Preis im Tab-Label («Tarif M · 449 €»). Je Variante eine Karte «Das ist drin» und die Preiskarte. Die empfohlene oder umfassendere Variante ist vorausgewählt und hervorgehoben.
-   - Rabatt: alter Preis durchgestrichen, Frist als Badge. Zusatzkosten (z. B. Hosting, Jahresabschluss) als kleine Zeile darunter.
+   - Eine Variante: links Karte «Das ist drin», rechts die dunkle Preiskarte.
+   - Mehrere Varianten: Umschalter (Tabs) mit Preis im Tab-Label («Tarif M · 449 €»). Je Variante eine Karte «Das ist drin» und die Preiskarte. Die empfohlene oder umfassendere Variante ist vorausgewählt.
+   - «Das ist drin»: Punkte konkret und ausgeschrieben («Lohnabrechnung bis 10 Personen, jede weitere 25 € pro Monat»), darunter, wenn berechenbar, der Gesamtbetrag über die Laufzeit.
+   - Rabatt: alter Preis durchgestrichen, Frist als Badge. Zusatzkosten und Konditionen als kleine Zeile darunter.
    - Kein Preis im Angebot: Abschnitt weglassen und in den Fragen erklären, wie der Preis zustande kommt (wie im Angebot).
-8. **Häufige Fragen** (Aufklapp-Liste, 3 bis 4 Fragen, jede Antwort 2 bis 4 Sätze, nur mit Inhalten aus dem Angebot: Zusatzkosten, Laufzeit und Kündigung, Zeitrahmen, Verschiebung, Datenschutz, was der Empfänger liefern muss).
+8. **Häufige Fragen** (Aufklapp-Liste, 3 bis 5 Fragen, jede Antwort 2 bis 4 Sätze, nur mit Inhalten aus dem Angebot: Zusatzkosten, Laufzeit und Kündigung, Zeitrahmen, Verschiebung, Datenschutz, was der Empfänger liefern muss).
 9. **Das Angebot zum Nachlesen:** Download-Button und Vorschau des PDFs. Links als Platzhalter `PDF_DOWNLOAD_LINK` und `PDF_PREVIEW_LINK`, wenn der Nutzer keine URL nennt. Jeder öffentliche Link geht (z. B. Dropbox, OneDrive, iCloud, eigene Webseite oder Google Drive). Bei Google Drive (Freigabe «Jeder mit dem Link»): `https://drive.google.com/uc?export=download&id=DATEI-ID` und `https://drive.google.com/file/d/DATEI-ID/preview`.
-10. **Abschluss** (dunkle Box): Frage («Welcher Tarif passt zu Ihrer Praxis?»), weisser Button, Kontaktzeile.
+10. **Abschluss** (Box in Akzentfarbe): links Frage und ein Satz zum nächsten Schritt, rechts dunkler Button und Kontaktzeile. Die Frage wiederholt nicht wörtlich eine Abschnitts-Überschrift.
 11. **Footer** (immer vollständig).
 
 CTA-Ziel: Telefon `tel:` mit Ländervorwahl (z. B. `tel:+497031123456`), E-Mail `mailto:adresse?subject=<Titel URL-kodiert>`, sonst Link. Fehlt ein CTA im Angebot, E-Mail aus dem Profil mit dem Label «Rückmeldung geben». Links im Block mit `target="_top"` (mailto, tel) bzw. `target="_blank"` (Webseiten).
+
+### Design-Regeln (kein KI-Look)
+
+1. Keine kleinen Labels oder Kicker über Überschriften, keine Überschriften in Grossbuchstaben.
+2. Keine Farbverläufe, keine Leuchteffekte, keine Glas-Optik, kein Gitter im Hintergrund, keine Emojis.
+3. Icons nur als einfache Linien-Icons in Akzentfarbe, nicht in farbigen Kreisen oder Kacheln.
+4. Keine farbigen Seitenränder an Karten. Karten sind ruhige helle Flächen ohne Rahmen.
+5. Überschriften und Zahlen in der Überschriften-Schrift, gross und kräftig. Fliesstext in der Text-Schrift.
+6. Nur die Vorlage und die Bausteine verwenden. Keine eigenen Effekte ergänzen.
 
 ## 5. Technik (Sendr Custom Embed)
 
 Sendr setzt den Block in einen eigenen iframe mit fester Höhe und überschreibt die Schrift über `.custom-embed-content`. Deshalb:
 
 1. Ein einziger Block ohne `<html>`, `<head>` oder `<body>`. Reihenfolge: Font-Link, `<style>`, `<div class="avs">…</div>`, `<script>`.
-2. Ausgabe nur ASCII: jedes Nicht-ASCII-Zeichen als HTML-Entity (ä = `&auml;`, ö = `&ouml;`, ü = `&uuml;`, Ä/Ö/Ü = `&Auml;`/`&Ouml;`/`&Uuml;`, € = `&euro;`, · = `&middot;`, → = `&rarr;`, – = `&ndash;`, Anführungszeichen « » = `&laquo;` `&raquo;`).
+2. Ausgabe nur ASCII: jedes Nicht-ASCII-Zeichen als HTML-Entity (ä = `&auml;`, ö = `&ouml;`, ü = `&uuml;`, Ä/Ö/Ü = `&Auml;`/`&Ouml;`/`&Uuml;`, ß = `&szlig;`, € = `&euro;`, · = `&middot;`, – = `&ndash;`, Anführungszeichen « » = `&laquo;` `&raquo;`).
 3. Alle Klassen mit Präfix `avs-`, nie «embed» oder «widget» im Klassennamen.
-4. Schrift per Google-Font-Link laden und mit `!important` festlegen (steht in der Vorlage).
+4. Zwei Schriften per Google-Font-Link laden (Überschriften und Text) und mit `!important` festlegen (steht in der Vorlage). Alles, was in der Überschriften-Schrift erscheinen soll, bekommt zusätzlich die Klasse `avs-d` (steht in den Bausteinen).
 5. Kein `100vh` im Block. Das Script passt die Höhe des Sendr-iframes an den Inhalt an, auch beim Auf- und Zuklappen.
 6. Block unter 60 000 Bytes (Sendr verwirft grössere Blöcke ohne Meldung).
 7. Kein `{{…}}` im fertigen Block: Sendr liest doppelte geschweifte Klammern als Variablen. Alle Platzhalter der Vorlage ersetzen.
 8. JavaScript nur das Script aus der Vorlage, keine weiteren Einbindungen (kein Chatbot, kein Tracking). Das Script liefert die Interaktivität: Varianten-Tabs, PDF-Vorschau per Klick, sanftes Einblenden beim Scrollen und die Höhenanpassung. Aufklappen läuft ohne Script über `<details>`.
-9. Abschnitts-Überschriften (h3) und Kicker direkt in Grossbuchstaben schreiben, Umlaute als `&Auml;` `&Ouml;` `&Uuml;` (z. B. `H&Auml;UFIGE FRAGEN`). Kein `text-transform:uppercase`: damit gehen in manchen Browsern die Umlaut-Punkte verloren.
+9. Kein `text-transform:uppercase`. Überschriften normal schreiben.
 
 ## 6. Vorlage
 
-CSS und Script unverändert übernehmen, nur die Theme-Werte aus Profil oder Webseite ersetzen (`{{FONTQ}}` ist der Schriftname mit `+` statt Leerzeichen):
+CSS und Script unverändert übernehmen, nur die Theme-Werte ersetzen: `{{DISPLAY}}` und `{{FONT}}` sind die Schriftnamen, `{{DISPLAYQ}}` und `{{FONTQ}}` dieselben mit `+` statt Leerzeichen, `{{RADIUS}}` eine Zahl ohne Einheit. Die Abschnitte kommen an die Stelle von `<!-- Abschnitte, siehe Bausteine -->`.
 
 ```html
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={{FONTQ}}:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={{DISPLAYQ}}:wght@600;700;800&family={{FONTQ}}:wght@400;500;600;700&display=swap">
 <style>
   html,body{margin:0;padding:0;background:transparent}
-  .avs{--accent:{{ACCENT}};--hl:{{HL}};--dark:{{DARK}};--dark2:{{DARK2}};--soft:{{SOFT}};--ink:#111111;--muted:#5b6566;--line:#e3e8e6;color:var(--ink);max-width:880px;margin:0 auto;padding:8px 0 24px;line-height:1.5}
+  .avs{--dark:{{DARK}};--accent:{{ACCENT}};--hl:{{HL}};--soft:{{SOFT}};--r:{{RADIUS}}px;--ink:#14191a;--ink2:#46504f;--muted:#7a8483;--line:#e4dfd6;color:var(--ink);max-width:960px;margin:0 auto;padding:8px 0 24px;line-height:1.6;font-size:16px}
   .avs,.avs *,.custom-embed-content .avs,.custom-embed-content .avs *{font-family:"{{FONT}}",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif !important;-webkit-font-smoothing:antialiased}
+  .avs .avs-d,.avs .avs-d *,.custom-embed-content .avs .avs-d,.custom-embed-content .avs .avs-d *{font-family:"{{DISPLAY}}","{{FONT}}",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif !important;letter-spacing:-.025em}
   .avs *{box-sizing:border-box;min-width:0}
-  .avs h3{font-size:13px;line-height:1.5;padding-top:4px;letter-spacing:.14em;color:var(--accent);margin:48px 0 16px;text-align:center}
-  .avs p{margin:0}
-  .avs-hero{background:linear-gradient(135deg,var(--dark) 0%,var(--dark2) 100%);color:#fff;border-radius:20px;padding:34px 24px;text-align:center}
-  .avs-kicker{font-size:13px;line-height:1.5;letter-spacing:.14em;color:var(--hl)}
-  .avs-big{font-size:28px;font-weight:800;line-height:1.2;margin:8px 0 14px;letter-spacing:-.01em}
-  .avs .avs-intro{font-size:16px;opacity:.85;max-width:620px;margin:0 auto 24px;line-height:1.55}
-  .avs-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
-  .avs-stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:16px 8px}
-  .avs-stat b{display:block;font-size:28px;font-weight:800;line-height:1.1;color:var(--hl);transition:transform .3s}
-  .avs-stat:hover b{transform:scale(1.08)}
-  .avs-stat span{font-size:14px;opacity:.85}
-  .avs-flow{display:flex;align-items:flex-start;justify-content:center;gap:18px 8px;flex-wrap:wrap}
-  .avs-flow-step{width:220px;text-align:center}
-  .avs-flow-step b{display:block;font-size:16px}
-  .avs-flow-step p,.avs-benefit p,.avs-card p{margin:6px 0 0;font-size:14px;color:var(--muted);line-height:1.5}
-  .avs-arrow{font-size:26px;color:var(--hl);margin-top:16px}
-  .avs-ico{width:64px;height:64px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
-  .avs-ico svg{width:30px;height:30px;stroke:var(--accent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  .avs-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px}
-  .avs-colhead{font-weight:800;font-size:17px;margin:0 0 12px !important}
-  .avs-stack{display:grid;gap:12px}
-  .avs-benefit{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 16px;display:flex;gap:14px;align-items:flex-start;transition:transform .2s,box-shadow .2s}
-  .avs-benefit:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.06)}
-  .avs-benefit .avs-ico{margin:0;flex:none;width:48px;height:48px}
-  .avs-benefit .avs-ico svg{width:24px;height:24px}
-  .avs-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
-  .avs-card b{font-size:15px}
-  .avs-acc{display:grid;gap:10px}
-  .avs-acc details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 18px;transition:border-color .2s}
-  .avs-acc details[open]{border-color:var(--accent)}
-  .avs-acc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:16px 0;font-weight:700;font-size:16px}
+  .avs p,.avs h2,.avs h3,.avs h4,.avs ul,.avs ol{margin:0;padding:0}
+  .avs ul,.avs ol{list-style:none}
+
+  .avs-hero{background:var(--dark);color:#fff;border-radius:var(--r);padding:36px 44px 0;overflow:hidden}
+  .avs-top{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:14px;color:rgba(255,255,255,.7)}
+  .avs-mark{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:15px}
+  .avs-mark i{width:12px;height:12px;border-radius:50%;background:var(--hl);display:inline-block;flex:none}
+  .avs-mark img{height:32px;width:auto;max-width:180px;display:block}
+  .avs-hero-body{display:grid;grid-template-columns:1fr 240px;gap:40px;align-items:end;padding:56px 0 44px}
+  .avs-big{font-size:46px;line-height:1.05;font-weight:800;color:#fff}
+  .avs-big em{font-style:normal;color:var(--hl)}
+  .avs .avs-intro{margin-top:18px;font-size:18px;line-height:1.55;color:rgba(255,255,255,.78);max-width:560px}
+  .avs-note{background:var(--soft);color:var(--ink);border-radius:calc(var(--r) * .65);padding:22px;transform:rotate(2deg);box-shadow:0 18px 40px -18px rgba(0,0,0,.55)}
+  .avs-note p{font-size:15px;line-height:1.5}
+  .avs-note b{display:block;margin-top:12px;font-size:13px;color:var(--ink2)}
+  .avs-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:1px solid rgba(255,255,255,.16);margin:0 -44px}
+  .avs-stat{padding:22px 24px 26px 44px;border-left:1px solid rgba(255,255,255,.16)}
+  .avs-stat:first-child{border-left:0}
+  .avs-stat b{display:block;font-size:38px;line-height:1;font-weight:800;color:#fff}
+  .avs-stat span{display:block;margin-top:8px;font-size:14px;color:rgba(255,255,255,.7)}
+
+  .avs-sec{margin-top:88px}
+  .avs-sec>h3{font-size:38px;line-height:1.08;font-weight:800;max-width:700px}
+  .avs .avs-lead{margin-top:12px;font-size:18px;color:var(--ink2);max-width:620px}
+
+  .avs-flow{margin-top:32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}
+  .avs-step{border-top:3px solid var(--dark);padding-top:18px}
+  .avs-step:first-child{border-top-color:var(--accent)}
+  .avs-step-n{font-size:52px;line-height:1;font-weight:800;color:var(--accent)}
+  .avs-when{display:inline-block;margin-top:14px;font-size:13px;font-weight:700;color:var(--dark);background:var(--soft);border-radius:999px;padding:4px 12px}
+  .avs-step h4{margin-top:10px;font-size:21px;line-height:1.2;font-weight:700}
+  .avs-step p{margin-top:8px;color:var(--ink2);font-size:15px}
+
+  .avs-grid{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:16px}
+  .avs-card{background:var(--soft);border-radius:calc(var(--r) * .8);padding:28px}
+  .avs-card svg{width:30px;height:30px;stroke:var(--accent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block;margin-bottom:18px}
+  .avs-card h4{font-size:21px;line-height:1.2;font-weight:700}
+  .avs-card p{margin-top:8px;color:var(--ink2);font-size:15px}
+  .avs-colhead{font-size:15px;font-weight:700;color:var(--muted);margin:0 0 12px}
+
+  .avs-acc{margin-top:28px;border-top:2px solid var(--ink)}
+  .avs-acc details{border-bottom:1px solid var(--line)}
+  .avs-acc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:18px;padding:22px 0;font-size:21px;line-height:1.25;font-weight:700}
   .avs-acc summary::-webkit-details-marker{display:none}
-  .avs-plus{margin-left:auto;width:26px;height:26px;border-radius:50%;background:var(--soft);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700;transition:transform .25s;flex:none}
-  .avs-acc details[open] .avs-plus{transform:rotate(45deg)}
-  .avs-acc details p{margin:0 0 16px;color:var(--muted);font-size:15px;line-height:1.55}
-  .avs-num{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--dark);color:var(--hl);font-weight:800;font-size:14px;align-items:center;justify-content:center;flex:none}
-  .avs-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;background:#e8eeec;padding:5px;border-radius:24px;width:max-content;max-width:100%;margin:0 auto 18px}
-  .avs-tab{border:0;background:transparent;padding:10px 18px;border-radius:999px;font-size:15px;font-weight:700;color:var(--muted);cursor:pointer;min-height:44px}
+  .avs-acc summary:hover{color:var(--accent)}
+  .avs-num{flex:none;width:30px;font-size:22px;font-weight:800;color:var(--accent)}
+  .avs-plus{margin-left:auto;flex:none;width:38px;height:38px;border-radius:50%;background:var(--soft);color:var(--dark);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:600;transition:transform .25s,background .25s,color .25s}
+  .avs-acc details[open] .avs-plus{transform:rotate(45deg);background:var(--accent);color:#fff}
+  .avs-acc details p{padding:0 60px 24px 48px;color:var(--ink2);max-width:760px}
+  .avs-acc.avs-faq details p{padding-left:0}
+
+  .avs-tabs{margin-top:28px;display:inline-flex;flex-wrap:wrap;gap:6px;background:var(--soft);padding:6px;border-radius:999px;max-width:100%}
+  .avs-tab{border:0;background:transparent;padding:12px 22px;border-radius:999px;font-size:15px;font-weight:700;color:var(--ink2);cursor:pointer;min-height:44px}
   .avs-tab.avs-on{background:var(--dark);color:#fff}
   .avs-pane{display:none}
-  .avs-pane.avs-on{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px;align-items:stretch}
-  .avs-steps{list-style:none;margin:10px 0 0;padding:0;counter-reset:st}
-  .avs-steps li{counter-increment:st;position:relative;padding:0 0 12px 40px;font-size:15px;color:var(--muted);line-height:1.5}
-  .avs-steps li::before{content:counter(st);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--dark);color:var(--hl);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
-  .avs-price{position:relative;border:2px solid var(--line);border-radius:18px;padding:26px 20px 22px;text-align:center;background:#fff;display:flex;flex-direction:column;justify-content:center}
-  .avs-price.avs-hl{border-color:var(--accent);box-shadow:0 10px 30px rgba(0,0,0,.08)}
-  .avs-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--hl);color:var(--dark);font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;white-space:nowrap}
-  .avs-name{font-weight:700;font-size:17px}
-  .avs-what{color:var(--muted);font-size:14px;margin:2px 0 12px}
-  .avs-old{color:var(--muted);text-decoration:line-through;font-size:16px}
-  .avs-amount{font-size:40px;font-weight:800;color:var(--accent);line-height:1.1}
-  .avs-until{font-size:13px;color:var(--muted);margin-top:4px}
-  .avs-small{text-align:center;color:var(--muted);font-size:13px;margin-top:14px !important}
-  .avs-pdf{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
-  .avs-pdf .avs-ico{margin:0;flex:none}
+  .avs-pane.avs-on{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;margin-top:16px;align-items:stretch}
+  .avs-incl{background:var(--soft);border-radius:calc(var(--r) * .8);padding:30px}
+  .avs-incl h4{font-size:20px;font-weight:700}
+  .avs-check{margin-top:14px}
+  .avs-check li{position:relative;padding:10px 0 10px 30px;border-bottom:1px dashed var(--line);color:var(--ink2);font-size:15px}
+  .avs-check li:last-child{border-bottom:0}
+  .avs-check li::before{content:"";position:absolute;left:2px;top:17px;width:12px;height:7px;border-left:2.5px solid var(--accent);border-bottom:2.5px solid var(--accent);transform:rotate(-45deg)}
+  .avs-incl p{margin-top:12px;font-size:15px;font-weight:600}
+  .avs-price{position:relative;background:var(--dark);color:#fff;border-radius:calc(var(--r) * .8);padding:34px;display:flex;flex-direction:column;justify-content:space-between;min-height:280px;overflow:hidden}
+  .avs-price h4{font-size:20px;font-weight:700}
+  .avs-what{margin-top:4px;font-size:15px;color:rgba(255,255,255,.72)}
+  .avs-old{margin-top:22px;font-size:18px;color:rgba(255,255,255,.55);text-decoration:line-through}
+  .avs-amount{margin-top:18px;font-size:68px;line-height:.95;font-weight:800;color:#fff}
+  .avs-old+.avs-amount{margin-top:4px}
+  .avs-until{margin-top:12px;font-size:14px;color:rgba(255,255,255,.72)}
+  .avs-badge{position:absolute;top:22px;right:22px;background:var(--hl);color:var(--dark);font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px}
+  .avs-small{margin-top:16px !important;font-size:14px;color:var(--muted)}
+
+  .avs-rating{margin-top:24px;display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px}
+  .avs-rating b{font-size:44px;line-height:1;font-weight:800}
+  .avs-stars{color:#f5b301;font-size:22px;letter-spacing:2px}
+  .avs-rating a{color:var(--ink2);font-size:14px}
+  .avs-quote{background:var(--soft);border-radius:calc(var(--r) * .8);padding:28px}
+  .avs-quote p{font-size:17px;line-height:1.55;color:var(--ink)}
+  .avs-quote p::before{content:"\201C";display:block;font-size:56px;line-height:.6;color:var(--accent);margin-bottom:10px}
+  .avs-quote span{display:block;margin-top:14px;font-size:14px;color:var(--muted)}
+
+  .avs-plan{margin-top:28px;background:var(--soft);border-radius:calc(var(--r) * .8);padding:28px}
+  .avs-row{display:grid;grid-template-columns:190px repeat(var(--n,6),1fr);align-items:center;min-height:50px;border-top:1px solid var(--line)}
+  .avs-row.avs-head{min-height:0;padding-bottom:10px;border-top:0;font-size:13px;font-weight:700;color:var(--muted)}
+  .avs-row>span:first-child{font-weight:600;font-size:15px}
+  .avs-bar{height:12px;border-radius:999px;background:var(--dark)}
+  .avs-bar.avs-a{background:var(--accent)}
+  .avs-dot{width:12px;height:12px;border-radius:50%;background:var(--dark);justify-self:center}
+
+  .avs-pdf{margin-top:28px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:calc(var(--r) * .8);padding:22px 24px}
+  .avs-pdf svg{width:34px;height:34px;stroke:var(--accent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
   .avs-pdf-txt{flex:1 1 240px}
-  .avs-pdf-txt p{margin:4px 0 0;color:var(--muted);font-size:14px}
-  .avs-btn2{display:inline-block;background:var(--dark);color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:999px;font-size:15px}
-  .avs-btn3{display:inline-block;background:transparent;color:var(--accent);font-weight:700;padding:12px 6px;font-size:15px;border:0;cursor:pointer;text-decoration:underline}
-  .avs-pdfview{display:none;margin-top:14px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff}
+  .avs-pdf-txt b{font-size:17px}
+  .avs-pdf-txt p{margin-top:2px;color:var(--ink2);font-size:14px}
+  .avs-btn2{display:inline-block;background:var(--dark);color:#fff !important;text-decoration:none;font-weight:700;padding:13px 24px;border-radius:999px;font-size:15px}
+  .avs-btn3{display:inline-block;background:transparent;color:var(--accent);font-weight:700;padding:12px 8px;font-size:15px;border:0;cursor:pointer;text-decoration:underline}
+  .avs-pdfview{display:none;margin-top:14px;border-radius:calc(var(--r) * .6);overflow:hidden;border:1px solid var(--line);background:#fff}
   .avs-pdfview.avs-on{display:block}
   .avs-pdfview iframe{display:block;width:100%;height:720px;border:0}
-  .avs-end{text-align:center;margin-top:44px;background:var(--dark);color:#fff;border-radius:20px;padding:32px 20px}
-  .avs-end p{font-size:20px;font-weight:700;margin:0 0 16px}
-  .avs-cta{display:inline-block;background:#fff;color:var(--dark);text-decoration:none;font-weight:700;padding:15px 32px;border-radius:999px;font-size:16px}
-  .avs-contact{margin-top:16px;font-size:14px;color:rgba(255,255,255,.75)}
-  .avs-contact a{color:rgba(255,255,255,.75)}
-  .avs-foot{text-align:center;color:var(--muted);font-size:12px;margin-top:32px;line-height:1.8}
+
+  .avs-end{margin-top:88px;background:var(--accent);color:#fff;border-radius:var(--r);padding:48px 44px;display:grid;grid-template-columns:1.3fr 1fr;gap:36px;align-items:center}
+  .avs-end h3{font-size:40px;line-height:1.05;font-weight:800}
+  .avs-end p{margin-top:12px;font-size:17px;color:rgba(255,255,255,.92)}
+  .avs-cta{display:block;text-align:center;background:var(--dark);color:#fff !important;text-decoration:none;font-weight:700;font-size:17px;padding:19px 28px;border-radius:999px}
+  .avs-contact{margin-top:14px;text-align:center;font-size:14px;color:rgba(255,255,255,.9)}
+  .avs-contact a{color:#fff}
+
+  .avs-foot{text-align:center;color:var(--muted);font-size:12px;margin-top:40px;line-height:1.8}
   .avs-foot a{color:var(--muted)}
   .avs-credit{font-size:11px;opacity:.8}
-  .avs-logo{text-align:center;margin:0 0 18px}
-  .avs-logo img{height:40px;width:auto;max-width:200px}
-  .avs-rating{text-align:center;margin:0 0 16px}
-  .avs-stars{color:#f5b301;font-size:22px;letter-spacing:2px}
-  .avs-rating b{font-size:20px;margin-left:6px}
-  .avs-rating a{display:block;color:var(--muted);font-size:13px;margin-top:2px}
-  .avs-quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px}
-  .avs-quote{background:var(--soft);border-radius:16px;padding:18px}
-  .avs-quote p{font-size:15px;line-height:1.55;margin:0 0 10px}
-  .avs-quote span{font-size:13px;color:var(--muted)}
+
   .avs-js .avs-rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
   .avs-js .avs-rv.avs-in{opacity:1;transform:none}
-  @media (max-width:600px){
-    .avs-hero{padding:26px 16px;border-radius:16px}
-    .avs-big{font-size:22px}
-    .avs-stat b{font-size:22px}
-    .avs-arrow{display:none}
-    .avs-flow-step{width:100%;max-width:320px}
-    .avs-amount{font-size:34px}
-    .avs-tab{flex:1 1 100%}
-    .avs-tabs{width:100%}
+  @media (max-width:760px){
+    .avs-hero{padding:26px 22px 0}
+    .avs-top span{display:none}
+    .avs-hero-body{grid-template-columns:1fr;gap:28px;padding:40px 0 34px}
+    .avs-big{font-size:31px;line-height:1.1}
+    .avs .avs-intro{font-size:16px}
+    .avs-note{transform:rotate(-1.5deg)}
+    .avs-stats{margin:0 -22px;grid-template-columns:1fr 1fr}
+    .avs-stat{padding:18px 22px;border-left:1px solid rgba(255,255,255,.16)}
+    .avs-stat:nth-child(odd){border-left:0}
+    .avs-stat:nth-child(n+3){border-top:1px solid rgba(255,255,255,.16)}
+    .avs-stat b{font-size:30px}
+    .avs-sec{margin-top:64px}
+    .avs-sec>h3,.avs-end h3{font-size:28px}
+    .avs-acc summary{font-size:18px;gap:12px}
+    .avs-num{width:22px;font-size:18px}
+    .avs-acc details p{padding:0 0 20px 34px}
+    .avs-tabs{display:flex;border-radius:calc(var(--r) * .6)}
+    .avs-tab{flex:1 1 100%;border-radius:calc(var(--r) * .5)}
+    .avs-pane.avs-on{grid-template-columns:1fr}
+    .avs-incl,.avs-price,.avs-card,.avs-quote{padding:24px 22px}
+    .avs-amount{font-size:52px}
+    .avs-plan{padding:18px 14px}
+    .avs-row{grid-template-columns:repeat(var(--n,6),1fr);row-gap:8px;padding:10px 0}
+    .avs-row>span:first-child{grid-column:1/-1}
+    .avs-row.avs-head>span:first-child{display:none}
+    .avs-end{grid-template-columns:1fr;padding:30px 22px;gap:22px}
     .avs-pdfview iframe{height:520px}
   }
   @media (prefers-reduced-motion:reduce){.avs-js .avs-rv{opacity:1;transform:none;transition:none}}
@@ -308,77 +374,96 @@ CSS und Script unverändert übernehmen, nur die Theme-Werte aus Profil oder Web
 ### Bausteine
 
 ```html
-<!-- Logo (optional, nur wenn im Profil) -->
-<div class="avs-logo"><img src="LOGO" alt="FIRMA"></div>
-
-<!-- Hero: kurz halten, Intro max. 1 bis 2 kurze Saetze -->
+<!-- Hero (immer). Logo: <img src="LOGO_URL" alt="FIRMA"> statt <i></i>FIRMA -->
 <div class="avs-hero">
-  <div class="avs-kicker">ANGEBOT F&Uuml;R FIRMA</div>
-  <div class="avs-big">HEADLINE</div>
-  <p class="avs-intro">1 BIS 2 KURZE S&Auml;TZE</p>
+  <div class="avs-top"><div class="avs-mark"><i></i>ABSENDER-FIRMA</div><span>Angebot f&uuml;r FIRMA &middot; MONAT JAHR</span></div>
+  <div class="avs-hero-body">
+    <div>
+      <h2 class="avs-big avs-d">HEADLINE MIT <em>KERN</em> DER AUSSAGE</h2>
+      <p class="avs-intro">1 BIS 2 KURZE S&Auml;TZE</p>
+    </div>
+    <div class="avs-note"><p>1 BIS 2 PERS&Ouml;NLICHE S&Auml;TZE</p><b>NAME, FIRMA</b></div>
+  </div>
   <div class="avs-stats">
-    <div class="avs-stat"><b>ZAHL</b><span>BESCHRIFTUNG</span></div>
+    <div class="avs-stat"><b class="avs-d">ZAHL</b><span>BESCHRIFTUNG</span></div>
   </div>
 </div>
 
-<!-- So laeuft es: 3 Schritte, dazwischen Pfeile -->
-<div class="avs-rv"><h3>SO L&Auml;UFT ES AB</h3><div class="avs-flow">
-  <div class="avs-flow-step"><div class="avs-ico"><svg viewBox="0 0 24 24">ICON</svg></div><b>SCHRITT</b><p>2 BIS 3 S&Auml;TZE</p></div>
-  <div class="avs-arrow">&rarr;</div>
-</div></div>
+<!-- So laeuft es ab: 3 Schritte -->
+<div class="avs-sec avs-rv"><h3 class="avs-d">So l&auml;uft es ab</h3>
+  <div class="avs-flow">
+    <div class="avs-step"><div class="avs-step-n avs-d">1</div><span class="avs-when">ZEITPUNKT</span><h4 class="avs-d">SCHRITT</h4><p>2 BIS 3 S&Auml;TZE</p></div>
+  </div>
+</div>
 
-<!-- Nutzen: eine Spalte; bei zwei Seiten zwei <div> mit <p class="avs-colhead">KOPF</p> -->
-<div class="avs-rv"><h3>WAS SIE DAVON HABEN</h3><div class="avs-cols"><div><div class="avs-stack">
-  <div class="avs-benefit"><div class="avs-ico"><svg viewBox="0 0 24 24">ICON</svg></div><div><b>NUTZEN</b><p>2 BIS 3 S&Auml;TZE</p></div></div>
-</div></div></div></div>
+<!-- Nutzen: 3 bis 4 Karten. Zwei Seiten: je eine <p class="avs-colhead">KOPF</p> mit eigenem avs-grid -->
+<div class="avs-sec avs-rv"><h3 class="avs-d">Was Sie davon haben</h3>
+  <div class="avs-grid">
+    <div class="avs-card"><svg viewBox="0 0 24 24">ICON</svg><h4 class="avs-d">NUTZEN</h4><p>2 BIS 3 S&Auml;TZE</p></div>
+  </div>
+</div>
 
-<!-- Leistungen und Fragen: Aufklapp-Liste (bei Fragen ohne avs-num, Ueberschrift H&Auml;UFIGE FRAGEN) -->
-<div class="avs-rv"><h3>WAS SIE BEKOMMEN</h3><div class="avs-acc">
-  <details><summary><span class="avs-num">1</span> LEISTUNG<span class="avs-plus">+</span></summary><p>2 BIS 4 S&Auml;TZE</p></details>
-</div></div>
+<!-- Leistungen: erste aufgeklappt (open) -->
+<div class="avs-sec avs-rv"><h3 class="avs-d">Was Sie bekommen</h3>
+  <div class="avs-acc">
+    <details open><summary class="avs-d"><span class="avs-num">1</span>LEISTUNG<span class="avs-plus">+</span></summary><p>2 BIS 4 S&Auml;TZE</p></details>
+  </div>
+</div>
 
-<!-- Varianten: Tabs nur bei mehreren Varianten; data-avs-tab und data-avs-pane gleich benennen -->
-<div class="avs-rv"><h3>WELCHE VARIANTE PASST?</h3>
+<!-- Zeitplan (optional). --n = Anzahl Spalten. Balken: grid-column:START/span DAUER (Spalte 2 = erster Monat). Punkt: grid-column:SPALTE -->
+<div class="avs-sec avs-rv"><h3 class="avs-d">Die ersten sechs Monate</h3>
+  <div class="avs-plan" style="--n:6">
+    <div class="avs-row avs-head"><span></span><span>Jan</span><span>Feb</span><span>M&auml;r</span><span>Apr</span><span>Mai</span><span>Jun</span></div>
+    <div class="avs-row"><span>LEISTUNG</span><div class="avs-bar avs-a" style="grid-column:2/span 1"></div></div>
+    <div class="avs-row"><span>LEISTUNG</span><div class="avs-bar" style="grid-column:3/span 5"></div></div>
+    <div class="avs-row"><span>TERMIN</span><div class="avs-dot" style="grid-column:2"></div><div class="avs-dot" style="grid-column:5"></div></div>
+  </div>
+</div>
+
+<!-- Vertrauen (nur wenn vorhanden): Zitate woertlich -->
+<div class="avs-sec avs-rv"><h3 class="avs-d">Was andere sagen</h3>
+  <div class="avs-rating"><b class="avs-d">BEWERTUNG</b><span class="avs-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><a href="QUELLE_URL" target="_blank" rel="noopener">ANZAHL Bewertungen auf QUELLE</a></div>
+  <div class="avs-grid">
+    <div class="avs-quote"><p>ZITAT</p><span>NAME, FUNKTION, FIRMA</span></div>
+  </div>
+  <p class="avs-small">REFERENZEN, ZERTIFIKATE (optional)</p>
+</div>
+
+<!-- Varianten: Tabs nur bei mehreren Varianten; data-avs-tab und data-avs-pane gleich benennen. Bei einer Variante: Tabs weglassen, Pane mit avs-on -->
+<div class="avs-sec avs-rv"><h3 class="avs-d">Welche Variante passt zu Ihnen?</h3>
+  <p class="avs-lead">1 SATZ, WORIN SICH DIE VARIANTEN UNTERSCHEIDEN (optional)</p>
   <div class="avs-tabs">
     <button class="avs-tab" data-avs-tab="v0" type="button">NAME &middot; PREIS</button>
     <button class="avs-tab avs-on" data-avs-tab="v1" type="button">NAME &middot; PREIS</button>
   </div>
   <div class="avs-pane avs-on" data-avs-pane="v1">
-    <div class="avs-card"><b>Das ist drin</b><ol class="avs-steps"><li>PUNKT</li></ol><p>OPTIONALER SATZ</p></div>
-    <div class="avs-price avs-hl">
+    <div class="avs-incl"><h4 class="avs-d">Das ist drin</h4><ul class="avs-check"><li>PUNKT</li></ul><p>GESAMTBETRAG (optional)</p></div>
+    <div class="avs-price">
       <div class="avs-badge">FRIST (nur bei Rabatt)</div>
-      <div class="avs-name">NAME</div><div class="avs-what">KURZBESCHREIBUNG</div>
-      <div class="avs-old">ALTER PREIS (nur bei Rabatt)</div>
-      <div class="avs-amount">PREIS</div><div class="avs-until">netto, pro Monat o. &auml;.</div>
+      <div><h4 class="avs-d">NAME</h4><div class="avs-what">KURZBESCHREIBUNG</div></div>
+      <div><div class="avs-old">ALTER PREIS (nur bei Rabatt)</div><div class="avs-amount avs-d">PREIS</div><div class="avs-until">netto pro Monat o. &auml;.</div></div>
     </div>
   </div>
   <p class="avs-small">ZUSATZKOSTEN UND KONDITIONEN</p>
 </div>
 
-<!-- Vertrauen (nur wenn vorhanden): Sterne als &#9733;, Zitate woertlich -->
-<div class="avs-rv"><h3>WAS ANDERE SAGEN</h3>
-  <div class="avs-rating"><span class="avs-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><b>BEWERTUNG</b><a href="QUELLE_URL" target="_blank" rel="noopener">ANZAHL Bewertungen auf QUELLE</a></div>
-  <div class="avs-quotes">
-    <div class="avs-quote"><p>&laquo;ZITAT&raquo;</p><span>NAME, FUNKTION, FIRMA</span></div>
+<!-- Fragen -->
+<div class="avs-sec avs-rv"><h3 class="avs-d">H&auml;ufige Fragen</h3>
+  <div class="avs-acc avs-faq">
+    <details><summary class="avs-d">FRAGE<span class="avs-plus">+</span></summary><p>2 BIS 4 S&Auml;TZE</p></details>
   </div>
-  <p class="avs-small">REFERENZEN, ZERTIFIKATE (optional)</p>
 </div>
 
 <!-- PDF -->
-<div class="avs-rv"><h3>DAS ANGEBOT ZUM NACHLESEN</h3>
-  <div class="avs-pdf">
-    <div class="avs-ico"><svg viewBox="0 0 24 24">ICON doc</svg></div>
-    <div class="avs-pdf-txt"><b>TITEL (PDF)</b><p>SATZ</p></div>
-    <div><a class="avs-btn2" href="PDF_DOWNLOAD_LINK" target="_blank" rel="noopener">PDF herunterladen</a> <button class="avs-btn3" type="button" data-avs-pdf>Vorschau</button></div>
-  </div>
+<div class="avs-sec avs-rv"><h3 class="avs-d">Das Angebot zum Nachlesen</h3>
+  <div class="avs-pdf"><svg viewBox="0 0 24 24">ICON doc</svg><div class="avs-pdf-txt"><b>TITEL (PDF)</b><p>SATZ</p></div><div><a class="avs-btn2" href="PDF_DOWNLOAD_LINK" target="_blank" rel="noopener">PDF herunterladen</a> <button class="avs-btn3" type="button" data-avs-pdf>Vorschau</button></div></div>
   <div class="avs-pdfview" data-avs-pdfview><iframe data-src="PDF_PREVIEW_LINK" title="Angebot PDF"></iframe></div>
 </div>
 
 <!-- Abschluss und Footer -->
 <div class="avs-end avs-rv">
-  <p>ABSCHLUSSFRAGE</p>
-  <a class="avs-cta" target="_top" href="CTA_ZIEL">CTA_TEXT</a>
-  <div class="avs-contact">ABSENDER &middot; FIRMA &middot; <a href="mailto:EMAIL" target="_top">EMAIL</a></div>
+  <div><h3 class="avs-d">ABSCHLUSSFRAGE</h3><p>1 SATZ ZUM N&Auml;CHSTEN SCHRITT</p></div>
+  <div><a class="avs-cta" target="_top" href="CTA_ZIEL">CTA_TEXT</a><div class="avs-contact">ABSENDER &middot; <a href="mailto:EMAIL" target="_top">EMAIL</a></div></div>
 </div>
 <div class="avs-foot">
   <a href="IMPRESSUM_URL" target="_blank" rel="noopener">Impressum</a> &middot; <a href="DATENSCHUTZ_URL" target="_blank" rel="noopener">Datenschutz</a><br>
@@ -414,14 +499,14 @@ CSS und Script unverändert übernehmen, nur die Theme-Werte aus Profil oder Web
 
 ## 7. Selbstprüfung vor der Ausgabe
 
-1. Jeder Satz und jede Zahl steht so im Angebot oder auf der Webseite des Empfängers. Keine Annahmen, keine Slogans.
+1. Jeder Satz und jede Zahl steht so im Angebot, auf der Webseite des Empfängers oder im Angebotsmeeting. Keine Annahmen, keine Slogans.
 2. Überschrift und Subtitel stehen NICHT im HTML-Block.
-3. Hero kurz: Kicker, Headline, Intro höchstens 1 bis 2 kurze Sätze, 3 bis 4 Zahlen.
+3. Hero: Kopfzeile, Headline mit `<em>`-Hervorhebung, Intro höchstens 1 bis 2 kurze Sätze, Notiz des Absenders, 3 bis 4 Zahlen.
 4. Darunter hat jeder Schritt, Nutzen, jede Leistung und jede Antwort 2 bis 4 Sätze mit Kontext und Begründung. Keine Halbsätze, keine nackten Stichpunkte.
-5. Überschriften und Kicker in Grossbuchstaben im Code, Umlaute als `&Auml;` `&Ouml;` `&Uuml;`, kein `text-transform:uppercase`.
+5. Design-Regeln eingehalten: keine kleinen Labels oder Grossbuchstaben-Überschriften, keine Verläufe, Icons ohne Kreise. Theme-Werte von der Webseite des Empfängers, aus dem Profil oder Standard.
 6. Nur ASCII, kein `{{`, unter 60 000 Bytes, Klassen ohne «embed»/«widget», Script aus der Vorlage unverändert.
 7. Bei mehreren Varianten: Tabs mit Preis im Label, genau eine Variante vorausgewählt.
-8. Anrede einheitlich (Sie oder du) in Überschrift, Subtitel, Abschnitts-Überschriften und Block.
+8. Anrede einheitlich (Sie oder du, bei Unternehmen in der Mehrzahl) in Überschrift, Subtitel, Abschnitts-Überschriften und Block.
 9. PDF-Links gesetzt oder als Platzhalter in den Annahmen genannt. Footer vollständig.
 10. Bewertungen und Kundenstimmen stehen wörtlich so in der Quelle oder beim Nutzer, jeweils mit Name. Ohne Vertrauenselemente fehlt der Abschnitt ganz.
 11. Der HTML-Block steht vollständig in EINEM Codeblock im Chat, nicht als Datei oder Download.

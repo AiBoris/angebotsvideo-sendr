@@ -1,6 +1,6 @@
 # Angebotsvideo-Seite
 
-Version 1.3 vom 15.12.2026
+Version 1.4 vom 15.12.2026
 
 Ein Skill für KI-Agenten, der aus einem Angebot drei Elemente für ein [Sendr](https://sendr.cello.so/s0xjHXOogu0)-Template baut:
 
@@ -15,10 +15,11 @@ Läuft mit Claude (claude.ai, Claude Code), Codex, Cursor, Gemini CLI, Windsurf 
 ## Was der Block enthält
 
 1. Logo (optional, als URL oder hochgeladene Datei)
-2. Schlanker Einstieg mit Kennzahlen, danach Ablauf, Nutzen, Leistungen, Varianten mit Preis-Umschalter und häufige Fragen, jeder Punkt in 2 bis 4 Sätzen erklärt, wie in einem Infogespräch
-3. PDF zum Download mit Vorschau: per öffentlichem Link (z. B. Dropbox, OneDrive, iCloud, eigene Webseite oder Google Drive) oder als Platzhalter
-4. Call-to-Action: Anruf, E-Mail, Termin oder Link
-5. Kontaktzeile, Impressum und Datenschutz des Absenders
+2. Starker Einstieg mit grosser Headline, persönlicher Notiz und Kennzahlen, danach Ablauf, Nutzen, Leistungen, optionaler Zeitplan, Varianten mit Preis-Umschalter und häufige Fragen, jeder Punkt in 2 bis 4 Sätzen erklärt, wie in einem Infogespräch
+3. Design im Stil einer Designagentur statt KI-Vorlage: Farben, Schriften und Ecken von der Webseite des Empfängers, aus deinem Profil oder aus dem Standard-Theme
+4. PDF zum Download mit Vorschau: per öffentlichem Link (z. B. Dropbox, OneDrive, iCloud, eigene Webseite oder Google Drive) oder als Platzhalter
+5. Call-to-Action: Anruf, E-Mail, Termin oder Link
+6. Kontaktzeile, Impressum und Datenschutz des Absenders
 
 Der Block ergänzt das Angebots-PDF, statt es zu kopieren. Optional personalisiert der Skill ihn mit der Webseite des Empfängers, einer Zusammenfassung des Angebotsmeetings oder dem Link zum Meeting-Protokoll (z. B. tl;dv). Der Code ist auf Sendr abgestimmt: nur ASCII, passt seine Höhe selbst an, unter 60 KB.
 
