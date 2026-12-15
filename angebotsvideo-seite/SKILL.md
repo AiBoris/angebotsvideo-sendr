@@ -17,7 +17,7 @@ Dieser Skill macht aus einem Angebot (PDF, Text oder Stichworte) drei Elemente f
 
 Grundprinzip: Der Block wirkt wie ein nochmaliges Infogespräch. Er ergänzt das Angebots-PDF, statt es zu kopieren: visuell geführt (Zahlen, Icons, Schritte, Umschalter, Aufklappen). Oben ein kurzer, aufgeräumter Hero; darunter jeder Punkt mit 2 bis 4 erklärenden Sätzen: was genau passiert, warum, und was das für den Empfänger bedeutet. Keine Marketingfloskeln, keine nackten Stichpunkte. Es gibt nur ein Layout, keine Rückfragen zum Design.
 
-Schreibe auf Deutsch, auf Augenhöhe. Antworten an den Nutzer kurz, Listen immer nummeriert. Preise, Währung und Schreibweise der Beträge immer genau wie im Angebot: keine Währung ergänzen, ändern oder umrechnen. Steht im Angebot keine Währung, nachfragen.
+Schreibe auf Deutsch, auf Augenhöhe. Antworten an den Nutzer kurz, Listen immer nummeriert. Schreibweise und Währung leitest du aus dem Angebot und dem Land von Anbieter und Kunde ab: Schweiz (Anbieter und Kunde in der Schweiz) = Schweizer Schreibweise (ss statt ß), Deutschland oder Österreich = ß. Preise, Währung und Schreibweise der Beträge immer genau wie im Angebot (CHF nur, wenn das Angebot in CHF ist, EUR, wenn es in EUR ist): keine Währung ergänzen, ändern oder umrechnen. Ist die Währung unklar, nachfragen.
 
 ## Ablauf für den Nutzer
 
