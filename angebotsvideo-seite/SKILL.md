@@ -139,13 +139,13 @@ Abschnitte in dieser Reihenfolge, leere weglassen:
 3. **Was Sie davon haben** (3 bis 4 Nutzen als Karten mit Icon und je 2 bis 3 Sätzen). Hier darf die Ausgangslage aus dem Angebot vorkommen. Gibt es zwei Seiten mit Nutzen (z. B. Empfänger und dessen Kunden), zwei Gruppen mit `avs-colhead` darüber.
 4. **Was Sie bekommen** (Leistungen als Aufklapp-Liste, nummeriert, im aufgeklappten Teil 2 bis 4 Sätze: Umfang, Ablauf, warum). Die erste Leistung ist aufgeklappt.
 5. **Zeitplan** (optional, nur wenn das Angebot einen Zeitraum über mehrere Wochen oder Monate mit mehreren Leistungen hat): Zeilen pro Leistung, Spalten pro Monat oder Woche, Balken für Laufendes, Punkte für Einzeltermine. Nur Termine, die im Angebot stehen.
-6. **Was andere sagen** (nur wenn Vertrauenselemente vorliegen, sonst weglassen): Gesamtbewertung gross mit Sternen, Anzahl und Quelle, verlinkt. Darunter 2 bis 3 Kundenstimmen als Karten: Zitat wörtlich, darunter Name, Funktion und Firma. Passt eine Stimme zur Branche oder zum Anliegen des Empfängers, kommt sie zuerst. Referenzen, Zertifikate oder Auszeichnungen als eine kurze Zeile darunter. Nichts erfinden, nichts umformulieren, keine Stimmen ohne Namen.
-7. **Investition / Welche Variante passt?**
+6. **Investition / Welche Variante passt?**
    - Eine Variante: links Karte «Das ist drin», rechts die dunkle Preiskarte.
    - Mehrere Varianten: Umschalter (Tabs) mit Preis im Tab-Label («Tarif M · 449 €»). Je Variante eine Karte «Das ist drin» und die Preiskarte. Die empfohlene oder umfassendere Variante ist vorausgewählt.
    - «Das ist drin»: Punkte konkret und ausgeschrieben («Lohnabrechnung bis 10 Personen, jede weitere 25 € pro Monat»), darunter, wenn berechenbar, der Gesamtbetrag über die Laufzeit.
    - Rabatt: alter Preis durchgestrichen, Frist als Badge. Zusatzkosten und Konditionen als kleine Zeile darunter.
    - Kein Preis im Angebot: Abschnitt weglassen und in den Fragen erklären, wie der Preis zustande kommt (wie im Angebot).
+7. **Was andere sagen** (nur wenn Vertrauenselemente vorliegen, sonst weglassen): Gesamtbewertung gross mit Sternen, Anzahl und Quelle, verlinkt. Darunter 2 bis 3 Kundenstimmen als Karten: Zitat wörtlich, darunter Name, Funktion und Firma. Passt eine Stimme zur Branche oder zum Anliegen des Empfängers, kommt sie zuerst. Referenzen, Zertifikate oder Auszeichnungen als eine kurze Zeile darunter. Nichts erfinden, nichts umformulieren, keine Stimmen ohne Namen.
 8. **Häufige Fragen** (Aufklapp-Liste, 3 bis 5 Fragen, jede Antwort 2 bis 4 Sätze, nur mit Inhalten aus dem Angebot: Zusatzkosten, Laufzeit und Kündigung, Zeitrahmen, Verschiebung, Datenschutz, was der Empfänger liefern muss).
 9. **Das Angebot zum Nachlesen:** Download-Button und Vorschau des PDFs. Links als Platzhalter `PDF_DOWNLOAD_LINK` und `PDF_PREVIEW_LINK`, wenn der Nutzer keine URL nennt. Jeder öffentliche Link geht (z. B. Dropbox, OneDrive, iCloud, eigene Webseite oder Google Drive). Bei Google Drive (Freigabe «Jeder mit dem Link»): `https://drive.google.com/uc?export=download&id=DATEI-ID` und `https://drive.google.com/file/d/DATEI-ID/preview`.
 10. **Abschluss** (Box in Akzentfarbe): links Frage und ein Satz zum nächsten Schritt, rechts dunkler Button und Kontaktzeile. Die Frage wiederholt nicht wörtlich eine Abschnitts-Überschrift.
@@ -420,15 +420,6 @@ CSS und Script unverändert übernehmen, nur die Theme-Werte ersetzen: `{{DISPLA
   </div>
 </div>
 
-<!-- Vertrauen (nur wenn vorhanden): Zitate woertlich -->
-<div class="avs-sec avs-rv"><h3 class="avs-d">Was andere sagen</h3>
-  <div class="avs-rating"><b class="avs-d">BEWERTUNG</b><span class="avs-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><a href="QUELLE_URL" target="_blank" rel="noopener">ANZAHL Bewertungen auf QUELLE</a></div>
-  <div class="avs-grid">
-    <div class="avs-quote"><p>ZITAT</p><span>NAME, FUNKTION, FIRMA</span></div>
-  </div>
-  <p class="avs-small">REFERENZEN, ZERTIFIKATE (optional)</p>
-</div>
-
 <!-- Varianten: Tabs nur bei mehreren Varianten; data-avs-tab und data-avs-pane gleich benennen. Bei einer Variante: Tabs weglassen, Pane mit avs-on -->
 <div class="avs-sec avs-rv"><h3 class="avs-d">Welche Variante passt zu Ihnen?</h3>
   <p class="avs-lead">1 SATZ, WORIN SICH DIE VARIANTEN UNTERSCHEIDEN (optional)</p>
@@ -445,6 +436,15 @@ CSS und Script unverändert übernehmen, nur die Theme-Werte ersetzen: `{{DISPLA
     </div>
   </div>
   <p class="avs-small">ZUSATZKOSTEN UND KONDITIONEN</p>
+</div>
+
+<!-- Vertrauen (nur wenn vorhanden): Zitate woertlich -->
+<div class="avs-sec avs-rv"><h3 class="avs-d">Was andere sagen</h3>
+  <div class="avs-rating"><b class="avs-d">BEWERTUNG</b><span class="avs-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><a href="QUELLE_URL" target="_blank" rel="noopener">ANZAHL Bewertungen auf QUELLE</a></div>
+  <div class="avs-grid">
+    <div class="avs-quote"><p>ZITAT</p><span>NAME, FUNKTION, FIRMA</span></div>
+  </div>
+  <p class="avs-small">REFERENZEN, ZERTIFIKATE (optional)</p>
 </div>
 
 <!-- Fragen -->
