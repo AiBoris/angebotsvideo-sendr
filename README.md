@@ -62,8 +62,10 @@ Mit Video aus deinem eigenen Tool (YouTube, Vimeo, Loom, Drive) statt der Sendr 
 
 ## Brauchst du Unterstützung?
 
-Im kostenlosen [Videoselling Club](https://askboristomasi.com/skool-de) gibt es:
+Im [Videoselling Club](https://askboristomasi.com/skool-de) gibt es:
 
 - 1:1-Support bei der Einrichtung
 - weitere Skills und Tipps
 - einen Done-for-You-Service
+
+Du kannst kostenlos Mitglied werden.
