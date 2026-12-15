@@ -1,6 +1,6 @@
 # Angebotsvideo-Seite
 
-Version 1.1 vom 15.12.2026
+Version 1.2 vom 15.12.2026
 
 Ein Skill für KI-Agenten, der aus einem Angebot drei Elemente für ein [Sendr](https://sendr.cello.so/s0xjHXOogu0)-Template baut:
 

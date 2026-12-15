@@ -5,7 +5,7 @@ description: Baut aus einem Angebot einen HTML-Block, der das Angebot visuell au
 
 # Angebotsvideo-Seite
 
-Version 1.1 vom 15.12.2026
+Version 1.2 vom 15.12.2026
 
 Dieser Skill macht aus einem Angebot (PDF, Text oder Stichworte) drei Elemente für ein Sendr-Template:
 
@@ -17,7 +17,7 @@ Dieser Skill macht aus einem Angebot (PDF, Text oder Stichworte) drei Elemente f
 
 Grundprinzip: Der Block wirkt wie ein nochmaliges Infogespräch. Er ergänzt das Angebots-PDF, statt es zu kopieren: visuell geführt (Zahlen, Icons, Schritte, Umschalter, Aufklappen). Oben ein kurzer, aufgeräumter Hero; darunter jeder Punkt mit 2 bis 4 erklärenden Sätzen: was genau passiert, warum, und was das für den Empfänger bedeutet. Keine Marketingfloskeln, keine nackten Stichpunkte. Es gibt nur ein Layout, keine Rückfragen zum Design.
 
-Schreibe auf Deutsch in Schweizer Schreibweise (ss statt ß), auf Augenhöhe. Antworten an den Nutzer kurz, Listen immer nummeriert. Preise, Währung und Schreibweise der Beträge wie im Angebot.
+Schreibe auf Deutsch, auf Augenhöhe. Antworten an den Nutzer kurz, Listen immer nummeriert. Preise, Währung und Schreibweise der Beträge immer genau wie im Angebot: keine Währung ergänzen, ändern oder umrechnen. Steht im Angebot keine Währung, nachfragen.
 
 ## Ablauf für den Nutzer
 
