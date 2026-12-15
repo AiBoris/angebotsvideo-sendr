@@ -33,7 +33,7 @@ Du bekommst dein Angebot als Webseite als einen fertigen HTML-Block für deine S
 
 ## Installation
 
-Claude (claude.ai): [angebotsvideo-seite.zip](https://github.com/AiBoris/angebotsvideo-sendr/raw/main/angebotsvideo-seite.zip) herunterladen und unverändert unter Einstellungen > Fähigkeiten > Skills hochladen.
+Claude (claude.ai): [angebotsvideo-seite.zip](https://github.com/AiBoris/angebotsvideo-sendr/raw/download/angebotsvideo-seite.zip) herunterladen und unverändert auf der Skills-Seite von claude.ai hochladen (vorher unter Einstellungen > Funktionen «Artefakte» und «Dateien erstellen und bearbeiten» einschalten). Bitte nicht «Code > Download ZIP» verwenden: Dieses Paket enthält das ganze Repo und lässt sich nicht als Skill hochladen.
 
 Claude Code, Codex, Cursor, Gemini CLI, Windsurf:
 
