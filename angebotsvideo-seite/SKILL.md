@@ -67,8 +67,8 @@ Ablauf:
 - Akzentfarbe (Zahlen, Abschluss-Box): #D9481F
 - Hervorhebung (auf dunklem Grund): #FF7A4D
 - Hellton (Karten-Hintergrund): #F4EFE5
-- Überschriften-Schrift (Google Font): Bricolage Grotesque
-- Text-Schrift (Google Font): Manrope
+- Überschriften-Schrift (aus dem Google-Fonts-Katalog, geladen über Bunny Fonts): Bricolage Grotesque
+- Text-Schrift (aus dem Google-Fonts-Katalog, geladen über Bunny Fonts): Manrope
 - Ecken (Radius in px, 0 bis 32): 26
 - Telefon: 
 - E-Mail: 
@@ -169,7 +169,7 @@ Sendr setzt den Block in einen eigenen iframe mit fester Höhe und überschreibt
 1. Ein einziger Block ohne `<html>`, `<head>` oder `<body>`. Reihenfolge: Font-Link, `<style>`, `<div class="avs">…</div>`, `<script>`.
 2. Ausgabe nur ASCII: jedes Nicht-ASCII-Zeichen als HTML-Entity (ä = `&auml;`, ö = `&ouml;`, ü = `&uuml;`, Ä/Ö/Ü = `&Auml;`/`&Ouml;`/`&Uuml;`, ß = `&szlig;`, € = `&euro;`, · = `&middot;`, – = `&ndash;`, Anführungszeichen « » = `&laquo;` `&raquo;`).
 3. Alle Klassen mit Präfix `avs-`, nie «embed» oder «widget» im Klassennamen.
-4. Zwei Schriften per Google-Font-Link laden (Überschriften und Text) und mit `!important` festlegen (steht in der Vorlage). Alles, was in der Überschriften-Schrift erscheinen soll, bekommt zusätzlich die Klasse `avs-d` (steht in den Bausteinen).
+4. Zwei Schriften über Bunny Fonts laden (`fonts.bunny.net`, europäischer Dienst ohne Tracking, gleiche Schriften wie Google Fonts), Überschriften und Text, und mit `!important` festlegen (steht in der Vorlage). Alles, was in der Überschriften-Schrift erscheinen soll, bekommt zusätzlich die Klasse `avs-d` (steht in den Bausteinen). Nie `fonts.googleapis.com` verwenden: Google erhält dabei die IP-Adresse jedes Besuchers.
 5. Kein `100vh` im Block. Das Script passt die Höhe des Sendr-iframes an den Inhalt an, auch beim Auf- und Zuklappen.
 6. Block unter 60 000 Bytes (Sendr verwirft grössere Blöcke ohne Meldung).
 7. Kein `{{…}}` im fertigen Block: Sendr liest doppelte geschweifte Klammern als Variablen. Alle Platzhalter der Vorlage ersetzen.
@@ -181,7 +181,7 @@ Sendr setzt den Block in einen eigenen iframe mit fester Höhe und überschreibt
 CSS und Script unverändert übernehmen, nur die Theme-Werte ersetzen: `{{DISPLAY}}` und `{{FONT}}` sind die Schriftnamen, `{{DISPLAYQ}}` und `{{FONTQ}}` dieselben mit `+` statt Leerzeichen, `{{RADIUS}}` eine Zahl ohne Einheit. Die Abschnitte kommen an die Stelle von `<!-- Abschnitte, siehe Bausteine -->`.
 
 ```html
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={{DISPLAYQ}}:wght@600;700;800&family={{FONTQ}}:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family={{DISPLAYQ}}:600,700,800|{{FONTQ}}:400,500,600,700&display=swap">
 <style>
   html,body{margin:0;padding:0;background:transparent}
   .avs{--dark:{{DARK}};--accent:{{ACCENT}};--hl:{{HL}};--soft:{{SOFT}};--r:{{RADIUS}}px;--ink:#14191a;--ink2:#46504f;--muted:#7a8483;--line:#e4dfd6;color:var(--ink);max-width:960px;margin:0 auto;padding:8px 0 24px;line-height:1.6;font-size:16px}
@@ -504,7 +504,7 @@ CSS und Script unverändert übernehmen, nur die Theme-Werte ersetzen: `{{DISPLA
 3. Hero: Kopfzeile, Headline mit `<em>`-Hervorhebung, Intro höchstens 1 bis 2 kurze Sätze, Notiz des Absenders, 3 bis 4 Zahlen.
 4. Darunter hat jeder Schritt, Nutzen, jede Leistung und jede Antwort 2 bis 4 Sätze mit Kontext und Begründung. Keine Halbsätze, keine nackten Stichpunkte.
 5. Design-Regeln eingehalten: keine kleinen Labels oder Grossbuchstaben-Überschriften, keine Verläufe, Icons ohne Kreise. Theme-Werte von der Webseite des Empfängers, aus dem Profil oder Standard.
-6. Nur ASCII, kein `{{`, unter 60 000 Bytes, Klassen ohne «embed»/«widget», Script aus der Vorlage unverändert.
+6. Schriften nur über `fonts.bunny.net`, nie über `fonts.googleapis.com` oder `fonts.gstatic.com` (Datenschutz). Nur ASCII, kein `{{`, unter 60 000 Bytes, Klassen ohne «embed»/«widget», Script aus der Vorlage unverändert.
 7. Bei mehreren Varianten: Tabs mit Preis im Label, genau eine Variante vorausgewählt.
 8. Anrede einheitlich (Sie oder du, bei Unternehmen in der Mehrzahl) in Überschrift, Subtitel, Abschnitts-Überschriften und Block.
 9. PDF-Links gesetzt oder als Platzhalter in den Annahmen genannt. Footer vollständig.

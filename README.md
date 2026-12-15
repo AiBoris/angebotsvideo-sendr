@@ -16,7 +16,7 @@ Läuft mit Claude (claude.ai, Claude Code), Codex, Cursor, Gemini CLI, Windsurf 
 
 1. Logo (optional, als URL oder hochgeladene Datei)
 2. Starker Einstieg mit grosser Headline, persönlicher Notiz und Kennzahlen, danach Ablauf, Nutzen, Leistungen, optionaler Zeitplan, Varianten mit Preis-Umschalter und häufige Fragen, jeder Punkt in 2 bis 4 Sätzen erklärt, wie in einem Infogespräch
-3. Design im Stil einer Designagentur statt KI-Vorlage: Farben, Schriften und Ecken von der Webseite des Empfängers, aus deinem Profil oder aus dem Standard-Theme
+3. Design im Stil einer Designagentur statt KI-Vorlage: Farben, Schriften und Ecken von der Webseite des Empfängers, aus deinem Profil oder aus dem Standard-Theme. Schriften kommen über Bunny Fonts (EU) statt Google Fonts, damit keine Besucherdaten an Google gehen
 4. PDF zum Download mit Vorschau: per öffentlichem Link (z. B. Dropbox, OneDrive, iCloud, eigene Webseite oder Google Drive) oder als Platzhalter
 5. Call-to-Action: Anruf, E-Mail, Termin oder Link
 6. Kontaktzeile, Impressum und Datenschutz des Absenders
