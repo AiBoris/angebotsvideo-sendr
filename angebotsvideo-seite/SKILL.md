@@ -5,6 +5,8 @@ description: Baut aus einem Angebot einen HTML-Block, der das Angebot visuell au
 
 # Angebotsvideo-Seite
 
+Version 1.1 vom 15.12.2026
+
 Dieser Skill macht aus einem Angebot (PDF, Text oder Stichworte) drei Elemente für ein Sendr-Template:
 
 1. Überschrift (persönlicher Gruss), als reiner Text
