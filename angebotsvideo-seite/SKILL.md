@@ -267,7 +267,7 @@ CSS und Script unverändert übernehmen, nur die Theme-Werte ersetzen: `{{DISPLA
   .avs-rating a{color:var(--ink2);font-size:14px}
   .avs-quote{background:var(--soft);border-radius:calc(var(--r) * .8);padding:28px}
   .avs-quote p{font-size:17px;line-height:1.55;color:var(--ink)}
-  .avs-quote p::before{content:"\201C";display:block;font-size:56px;line-height:.6;color:var(--accent);margin-bottom:10px}
+  .avs-quote p::before{content:"\201C";display:block;height:34px;font-family:"{{DISPLAY}}",Georgia,serif !important;font-size:84px;font-weight:800;line-height:.9;color:var(--accent);margin-bottom:8px}
   .avs-quote span{display:block;margin-top:14px;font-size:14px;color:var(--muted)}
 
   .avs-plan{margin-top:28px;background:var(--soft);border-radius:calc(var(--r) * .8);padding:28px}
